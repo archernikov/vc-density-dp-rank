@@ -1,5 +1,8 @@
 'VC.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VC.home' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.not_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VC.Realizes' depends on axioms: [Quot.sound]
 'VC.Holds' depends on axioms: [Quot.sound]
 'VC.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2300,3 +2303,192 @@
 'VC.Examples.pure_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VC.Examples.empty_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'VC.Examples.inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest' does not depend on any axioms
+'VC.Endpoint.Forest.refl' does not depend on any axioms
+'VC.Endpoint.Forest.short' does not depend on any axioms
+'VC.Endpoint.Forest.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Match' does not depend on any axioms
+'VC.Endpoint.Forest.Table' does not depend on any axioms
+'VC.Endpoint.Forest.Match.symm' does not depend on any axioms
+'VC.Endpoint.Forest.Match.mono' does not depend on any axioms
+'VC.Endpoint.Forest.Table.mono' does not depend on any axioms
+'VC.Endpoint.Forest.Table.symm' does not depend on any axioms
+'VC.Endpoint.Forest.away' does not depend on any axioms
+'VC.Endpoint.Forest.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Aligned' does not depend on any axioms
+'VC.Endpoint.Forest.Aligned.symm' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.Aligned.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.LowEq' does not depend on any axioms
+'VC.Endpoint.Forest.Compare' does not depend on any axioms
+'VC.Endpoint.Forest.LowEq.symm' does not depend on any axioms
+'VC.Endpoint.Forest.LowEq.mono' does not depend on any axioms
+'VC.Endpoint.Forest.LowEq.large' depends on axioms: [propext]
+'VC.Endpoint.Forest.Compare.mono' does not depend on any axioms
+'VC.Endpoint.Forest.Compare.symm' does not depend on any axioms
+'VC.Endpoint.Forest.Compare.comp' does not depend on any axioms
+'VC.Endpoint.Forest.Compare.congr' does not depend on any axioms
+'VC.Endpoint.Forest.Compare.cons' does not depend on any axioms
+'VC.Endpoint.Forest.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Compare.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Compare.extend_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Symbol' does not depend on any axioms
+'VC.Endpoint.language' does not depend on any axioms
+'VC.Endpoint.edge' does not depend on any axioms
+'VC.Endpoint.adjacency' depends on axioms: [propext]
+'VC.Endpoint.isVar' does not depend on any axioms
+'VC.Endpoint.Forest.model' depends on axioms: [propext]
+'VC.Endpoint.Forest.Interprets' depends on axioms: [propext]
+'VC.Endpoint.Forest.interprets_model' depends on axioms: [propext]
+'VC.Endpoint.Forest.Compare.snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.adj_iff' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.local_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.original_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Color' does not depend on any axioms
+'VC.Endpoint.Forest.colorFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.colorInhabited' does not depend on any axioms
+'VC.Endpoint.Forest.color' does not depend on any axioms
+'VC.Endpoint.Forest.of_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Compare.obj' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.change_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.choose_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Far' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.At' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.profile' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.At.symm' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.At.far' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.At.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.prof' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.pf_eq' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.Closer' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.At.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.At.uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.At.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.child_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.by_code' depends on axioms: [Classical.choice]
+'VC.Endpoint.Forest.profiles' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Forest.profiles_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.profiles_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.count_addresses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.address_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.oneType' depends on axioms: [Quot.sound]
+'VC.Endpoint.OmegaStable' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.omegaStable_of_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.event_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.adjoin' does not depend on any axioms
+'VC.Endpoint.Forest.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Forest.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.run' does not depend on any axioms
+'VC.Endpoint.run_append' does not depend on any axioms
+'VC.Endpoint.run_reverse' depends on axioms: [propext]
+'VC.Endpoint.Valid' does not depend on any axioms
+'VC.Endpoint.Reduced' does not depend on any axioms
+'VC.Endpoint.Moves' does not depend on any axioms
+'VC.Endpoint.Moves.Walk' does not depend on any axioms
+'VC.Endpoint.Moves.Geo' does not depend on any axioms
+'VC.Endpoint.Moves.same' does not depend on any axioms
+'VC.Endpoint.Moves.reverse' depends on axioms: [propext]
+'VC.Endpoint.Moves.append' depends on axioms: [propext]
+'VC.Endpoint.Moves.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.rev' depends on axioms: [propext]
+'VC.Endpoint.Moves.zero' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Moves.one' depends on axioms: [propext]
+'VC.Endpoint.Moves.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Moves.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.Vec' does not depend on any axioms
+'VC.Endpoint.Reflection.turn' depends on axioms: [propext]
+'VC.Endpoint.Reflection.involution' depends on axioms: [propext]
+'VC.Endpoint.Reflection.Cone' depends on axioms: [propext]
+'VC.Endpoint.Reflection.Cone.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.Cone.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.Cone.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.code' depends on axioms: [propext]
+'VC.Endpoint.Reflection.code_cons' depends on axioms: [propext]
+'VC.Endpoint.Reflection.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.nonempty_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.growth' depends on axioms: [propext]
+'VC.Endpoint.Reflection.modulus' depends on axioms: [propext]
+'VC.Endpoint.Reflection.modulus_ne' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.code_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.reduce' does not depend on any axioms
+'VC.Endpoint.Reflection.reduce_code' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.small_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.separate_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.combine' does not depend on any axioms
+'VC.Endpoint.Reflection.Frame' does not depend on any axioms
+'VC.Endpoint.Reflection.frameNonempty' depends on axioms: [propext]
+'VC.Endpoint.Reflection.linear' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.act' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.act_inv' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.run_act' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.Bases' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.group_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Reflection.Site' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.flip' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.flip_inv' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.layer' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.action' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Reflection.short_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.Piece' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.Base' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.Nodes' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.nodesNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.level_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.advance' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.travel' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.advance_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.Objects' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.Marks' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.obj' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.mark' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.obj_inj' depends on axioms: [propext, Quot.sound]
+'VC.Endpoint.Stages.mark_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Stages.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.fits_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.radius_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.many_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.Subpower.diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.subpower_of_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.shatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.shatter_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VC.Endpoint.construction' depends on axioms: [propext, Classical.choice, Quot.sound]

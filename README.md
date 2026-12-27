@@ -1,9 +1,10 @@
 # Bounding VC density by dp-rank
 
-This Lean 4 project proves both assertions of Theorem 1 of the working
-manuscript *Bounding VC density by dp-rank* (23 December 2026).
+This Lean 4 project proves both assertions of Theorem 1 and the proposition
+in Section 10 of the working manuscript *Bounding VC density by dp-rank*
+(23 December 2026).
 
-**[Read the statement](Challenge.lean)** · [Proved declarations](Solution.lean) · [Proof guide](PROOF.md) · [Verification](VERIFICATION.md) · [Metadata](formalization.yaml)
+**[Read the statement](Challenge.lean)** · [Proved declarations](Solution.lean) · [Proof guide](PROOF.md) · [Endpoint example](ENDPOINT.md) · [Verification](VERIFICATION.md) · [Metadata](formalization.yaml)
 
 ## The result
 
@@ -18,7 +19,7 @@ $$
 =\inf\{e\ge 0:\ \pi^*_{\varphi,p}(n)=O(n^e)\}.
 $$
 
-**[`VC.main`](Solution.lean#L21).** If $\operatorname{dp\text{-}rk}(p)=r<\infty$, then
+**[`VC.main`](Solution.lean#L22).** If $\operatorname{dp\text{-}rk}(p)=r<\infty$, then
 
 $$
 \sup_{y,\varphi(x;y)} \operatorname{vc}^*_p(\varphi)=r.
@@ -39,7 +40,7 @@ attains the outer supremum when the rank is finite. Its own density is
 still an infimum. The statement makes no claim that $O(n^r)$ holds for
 every formula.
 
-**[`VC.home`](Solution.lean#L28).** Suppose $T$ has an infinite model and
+**[`VC.home`](Solution.lean#L29).** Suppose $T$ has an infinite model and
 its home sort has dp-rank $r<\infty$. Then for every $m\ge 1$,
 
 $$
@@ -50,6 +51,22 @@ Here one varies an $m$-tuple and counts traces on samples of arbitrary
 finite tuple length. Equivalently, $m$ is the number of parameter
 variables in the primal VC-density convention. In particular the function
 is $m\mapsto m$ in the dp-minimal case.
+
+**[`VC.Endpoint.sharp`](Solution.lean#L51).** For every function
+$h\colon\mathbb N\to\mathbb R$ with $h(n)\ge 1$ and $h(n)=n^{o(1)}$,
+there is a countably infinite simple graph $X$ whose complete theory
+is $\omega$-stable and dp-minimal. Its adjacency formula $E(x;y)$ has
+dual VC-density one, yet
+
+$$
+\lim_{n\to\infty}\frac{\pi^*_{E,X}(n)}{n h(n)}=\infty.
+$$
+
+Here $\pi^*_{E,X}$ counts traces in $X$ itself. The graph can depend on $h$.
+The language and formula are fixed. Taking $h=1$ gives an example with
+[least integer exponent two](Solution.lean#L67). The [construction](ENDPOINT.md)
+proves the rank, stability and growth assertions independently of the
+density upper bound.
 
 ## Build and check
 
@@ -76,7 +93,7 @@ lake build Challenge
 lake comparator --config=comparator.json
 ```
 
-[`Challenge.lean`](Challenge.lean) imports only Mathlib. Its two intentional
+[`Challenge.lean`](Challenge.lean) imports only Mathlib. Its three intentional
 `sorry` proofs let Comparator check the statements independently.
 [`Solution.lean`](Solution.lean) and its imports have **no proof holes**.
 Each target uses exactly `propext`, `Classical.choice` and `Quot.sound`.
@@ -85,8 +102,10 @@ Import `Solution` to use the theorems.
 
 ## How to audit the statement
 
-The [independent statement](Challenge.lean) contains all eight definitions.
-[`VCdensity/Basic.lean`](VCdensity/Basic.lean) gives the library versions.
+The [independent statement](Challenge.lean) contains all the definitions.
+[`VCdensity/Basic.lean`](VCdensity/Basic.lean) gives the eight definitions
+for the rank identities. [`Endpoint.lean`](Endpoint.lean) defines the graph
+language, one-types over countable sets and the adjacency shatter function.
 
 * `L : FirstOrder.Language.{0,0}` is Mathlib's one-sorted first-order
   language. Both the symbol types and the carriers of models lie in
@@ -157,8 +176,9 @@ proves the finite-depth comparison directly.
 
 [Guingona and Hill, Definition 1.1](https://arxiv.org/pdf/1108.2554#page=2)
 use a bound at the specified exponent. Their Question 1.3 in that
-convention asks for the endpoint. The two compared statements here
-concern the numerical exponent and arbitrary samples.
+convention asks for the endpoint. The first two statements here concern
+the numerical exponent on arbitrary samples. The third proves that
+the endpoint can fail already at unary rank one.
 [Johnson's earlier preprint](https://arxiv.org/abs/1108.4398) was withdrawn.
 The proofs in this project take no mathematical statement from the
 literature as an axiom.
@@ -168,9 +188,9 @@ literature as an axiom.
 This repository contains the formal proof development. The separate
 working manuscript is identified by its source digest in
 [`formalization.yaml`](formalization.yaml). [`PROOF.md`](PROOF.md) explains
-where the Lean proof simplifies or changes its arguments. The manuscript's
-separate construction about the endpoint is outside the two compared
-claims.
+where the Lean proof simplifies or changes its arguments.
+[`ENDPOINT.md`](ENDPOINT.md) explains the explicit finite graph construction
+used to prove the third statement.
 
 The user posed the mathematical problem and requested checking,
 simplification and formalization. OpenAI Codex (GPT-6) developed the

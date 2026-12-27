@@ -1,5 +1,8 @@
 # A guide to the proof
 
+This guide covers the two rank identities. For the failure of the endpoint
+bound in Section 10, see the [graph construction](ENDPOINT.md).
+
 The most useful place to start is the short proof of
 [`countable_growth`](VCdensity/DensityRank.lean#L23). Read it as a contradiction argument. An excess
 of traces gives many independent products. These yield a sequence of

@@ -6,7 +6,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # VC-density and dp-rank
 
-The two assertions of Theorem 1 of *Bounding VC density by dp-rank*.
+Theorem 1 of *Bounding VC density by dp-rank* and the proposition in
+Section 10 on failure of the endpoint bound.
 The language includes constants for the base. Symbol types and model
 domains are in Type 0. The theory is one-sorted and can have IP.
 
@@ -99,6 +100,52 @@ theorem home (L : Language.{0,0}) (T : L.Theory) (hT : T.IsComplete)
     (hr : HasRank T (∅ : Set (L.Formula (Fin 1))) r) (m : ℕ) (hm : 1 ≤ m) :
     density T (∅ : Set (L.Formula (Fin m))) = ((m*r : ℕ) : ℝ≥0∞) := by
   sorry
+
+namespace Endpoint
+open Filter
+
+/-- There is just one binary relation, and no function symbols. -/
+inductive Symbol : ℕ → Type
+  | adj : Symbol 2
+
+def language : Language.{0, 0} := ⟨fun _ => Empty, Symbol⟩
+
+abbrev edge : language.Relations 2 := Symbol.adj
+
+def adjacency : language.Formula (Fin 1 ⊕ Fin 1) :=
+  edge.formula ![.var (.inl 0), .var (.inr 0)]
+
+def oneType {L : Language.{0, 0}} {A I : Type} [L.Structure A] (a : I → A) (x : A) :
+    Set (L.Formula (I ⊕ Unit)) :=
+  {φ | φ.Realize (Sum.elim a fun _ => x)}
+
+/-- All complete one-types over an arbitrary countable parameter set,
+allowing witnesses in any elementary extension. -/
+def OmegaStable {L : Language.{0, 0}} (T : L.Theory) : Prop :=
+  ∀ (A : T.ModelType.{0, 0, 0}) (I : Type) [Countable I] (a : I → A),
+    {t | ∃ (B : T.ModelType.{0, 0, 0}) (e : A ↪ₑ[L] B) (x : B), oneType (L := L) (e ∘ a) x = t}.Countable
+
+/-- The shatter function in one fixed graph. Samples of length n may
+repeat entries. -/
+noncomputable def shatter (X : Type) [language.Structure X] (n : ℕ) : ℕ :=
+  sSup (Set.range fun b : Fin n → Fin 1 → X => (traces ∅ adjacency b).card)
+
+/-- The failure of the linear bound is arbitrarily large on the subpolynomial
+scale. The formula and the finite language are the same for all h. -/
+theorem sharp (h : ℕ → ℝ) (h₁ : ∀ n, 1 ≤ h n)
+    (h₂ : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, h n ≤ (n:ℝ)^ε) :
+    ∃ (X : Type) (_ : language.Structure X),
+      Infinite X ∧ Countable X ∧
+      (∀ a : Fin 1 → X, ¬Holds adjacency a a) ∧
+      (∀ a b : Fin 1 → X, Holds adjacency a b → Holds adjacency b a) ∧
+      (language.completeTheory X).IsComplete ∧ OmegaStable (language.completeTheory X) ∧
+      HasRank (language.completeTheory X) (∅ : Set (language.Formula (Fin 1))) 1 ∧
+      dualDensity (language.completeTheory X) ∅ adjacency = 1 ∧
+      ¬Growth (language.completeTheory X) ∅ adjacency 1 ∧
+      Tendsto (fun n => (shatter X n:ℝ)/(n*h n)) atTop atTop := by
+  sorry
+
+end Endpoint
 
 end
 end VC

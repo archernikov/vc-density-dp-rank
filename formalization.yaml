@@ -10,7 +10,10 @@ project:
     equals r. Thus for each formula and each positive ε, the number of
     types on p over n parameter tuples is O(n^(r+ε)). If the home sort
     of an infinite one-sorted theory has dp-rank r, its VC-density
-    function takes the value mr at every positive integer m.
+    function takes the value mr at every positive integer m. For each
+    subpolynomial h ≥ 1 we construct a countably infinite graph with
+    ω-stable dp-minimal theory in which the maximum number of adjacency
+    traces divided by n h(n) tends to infinity.
   # Proposed human credit and custodianship for review before publication.
   authors: ["Artem Chernikov"]
   responsible_maintainers: ["Artem Chernikov"]
@@ -25,12 +28,13 @@ sources:
     type: "paper"
     relationship: "formalizes"
     id: "sha256:d2d0ccbcdf8735e351f2598c2641b66005df579e7a3ced99e13b745edcee6594"
-    location: "Working manuscript of 23 December 2026, Theorem 1, both assertions"
+    location: "Working manuscript of 23 December 2026, Theorem 1 and the proposition in Section 10"
     note: >-
       The identifier is the SHA-256 digest of vc-density-revised.tex.
       The separate working manuscript has no byline or public identifier
       recorded here. This repository contains the proof development.
-      PROOF.md describes the argument and its changes during formalization.
+      PROOF.md and ENDPOINT.md describe the arguments and their changes
+      during formalization.
   - title: "Additivity of the dp-rank"
     authors: ["Itay Kaplan", "Alf Onshuus", "Alexander Usvyatsov"]
     type: "paper"
@@ -94,7 +98,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Both parts of Theorem 1. The registered declarations use Mathlib's
+    Both parts of Theorem 1 and the proposition on the endpoint
+    in Section 10. The compared declarations use Mathlib's
     one-sorted language and structures in Type 0. The library also proves
     the equivalence of finite ICT depth, infinite ICT arrays and the
     mutually indiscernible row criterion. It identifies the sample
@@ -110,6 +115,12 @@ status:
       comparator_config: "comparator.json"
       literature_dependencies: []
     - declaration: "VC.home"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "VC.Endpoint.sharp"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -141,10 +152,11 @@ fidelity:
     the language. The counts allow repetitions and are uniform over
     models. The equivalence results in VCdensity/Equivalences.lean,
     VCdensity/Mutual.lean and VCdensity/Conventions.lean justify
-    the alternative presentations. The theorem gives a numerical
-    infimum. A general bound at the endpoint and the separate example
-    about the endpoint are outside the formalized result.
-    Challenge.lean has two intentional placeholders and is independent
+    the alternative presentations. The first two statements use a
+    numerical infimum. The third exhibits failure of the bound at
+    that infimum. It uses explicit finite graphs with one uncolored
+    adjacency relation in place of random graphs and incidence sorts.
+    Challenge.lean has three intentional placeholders and is independent
     of the proved Solution module.
 
 review:
