@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bounding VC density by dp-rank"
+  description: >-
+    Let p be a consistent partial type in a finite tuple in a complete
+    first-order theory, with its base named. If p has finite dp-rank r,
+    the supremum over formulas of their numerical dual VC-densities on p
+    equals r. Thus for each formula and each positive ε, the number of
+    types on p over n parameter tuples is O(n^(r+ε)). If the home sort
+    of an infinite one-sorted theory has dp-rank r, its VC-density
+    function takes the value mr at every positive integer m.
+  # Proposed human credit and custodianship for review before publication.
+  authors: ["Artem Chernikov"]
+  responsible_maintainers: ["Artem Chernikov"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "05D05"]
+
+sources:
+  - title: "Bounding VC density by dp-rank"
+    type: "paper"
+    relationship: "formalizes"
+    id: "sha256:d2d0ccbcdf8735e351f2598c2641b66005df579e7a3ced99e13b745edcee6594"
+    location: "Working manuscript of 23 December 2026, Theorem 1, both assertions"
+    note: >-
+      The identifier is the SHA-256 digest of vc-density-revised.tex.
+      The separate working manuscript has no byline or public identifier
+      recorded here. This repository contains the proof development.
+      PROOF.md describes the argument and its changes during formalization.
+  - title: "Additivity of the dp-rank"
+    authors: ["Itay Kaplan", "Alf Onshuus", "Alexander Usvyatsov"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1109.1601"
+    location: "Section 2, Theorem 4.8 and Question 5.6"
+    note: >-
+      Rank characterizations, subadditivity and the numerical density
+      question in the dp-minimal case. The finite bounds used here
+      are proved in Lean.
+  - title: "Vapnik-Chervonenkis density in some theories without the independence property, I"
+    authors: ["Matthias Aschenbrenner", "Alfred Dolich", "Deirdre Haskell", "Dugald Macpherson", "Sergei Starchenko"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1109.5438"
+    location: "Sections 3.2 and 3.4"
+    note: "The VC-density function and the finite family convention."
+  - title: "On VC-density over indiscernible sequences"
+    authors: ["Vincent Guingona", "Cameron Donnay Hill"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1108.2554"
+    location: "Definition 1.1, Question 1.3 and Theorem 1.7"
+    note: >-
+      The endpoint convention and the version for indiscernible samples.
+      Here samples are arbitrary and the exponent is an infimum.
+  - title: "Fractional Helly property and combinatorics of forking in NTP₂ theories"
+    authors: ["Artem Chernikov", "Chuyin Jiang"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/2605.18123"
+    location: "Page 21, discussion after Fact 4.9"
+    note: >-
+      Related upper bound question in NIP theories, phrased using
+      burden. The Lean statements use dp-rank via ICT patterns.
+  - title: "On uniform definability of types over finite sets for NIP formulas"
+    authors: ["Shlomo Eshel", "Itay Kaplan"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1904.10336"
+    note: "Background for the local recoding of parameters by finite tuples."
+  - title: "VC density and dp rank"
+    authors: ["Hunter Johnson"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/1108.4398"
+    note: "Withdrawn preprint. Cited only for historical context."
+
+related_formalizations:
+  - id: "sha256:3d5ba3b6a45a89f72d15a07793469b627efe67a8cc58a11d16e85ba0afd650e2"
+    relationship: "adapts"
+    note: >-
+      Kueker/Types.lean in A proof of Kueker's conjecture, by Artem
+      Chernikov, Yatir Halevi and Itay Kaplan. Basic type comparisons.
+  - id: "sha256:4618c62c339617faa122629b816ddaf84c5c140dd7ef1d25074a56cd2f4de145"
+    relationship: "adapts"
+    note: "Kueker/Relative.lean in the same development. Tarski–Vaught argument."
+  - id: "sha256:0c67109f0051c9b09f8ab83c79ed19ec4aa75d41ef808f89e86cbab256fabb84"
+    relationship: "adapts"
+    note: "NIPOrders/Ramsey.lean in Independent cuts and linear orders. Finite and infinite Ramsey lemmas."
+
+status:
+  scope: >-
+    Both parts of Theorem 1. The registered declarations use Mathlib's
+    one-sorted language and structures in Type 0. The library also proves
+    the equivalence of finite ICT depth, infinite ICT arrays and the
+    mutually indiscernible row criterion. It identifies the sample
+    counts with counts over finite sets in a sufficiently saturated model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "VC.main"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "VC.home"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Mathematical reasoning, literature search, local manuscript and proof checks"
+      prompting_notes: >-
+        The user asked for a bound on VC-density in terms of dp-rank and
+        for careful checking and simplification. Codex developed the
+        proposed argument and drafted the working manuscript.
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4, Mathlib, Lake, Comparator, kernel replays and local registry checks"
+      prompting_notes: >-
+        The user requested a Lean formalization for Palomar. Codex wrote
+        and revised the formal proof, adapted the auxiliary lemmas identified
+        in NOTICE, wrote the documentation and performed the local checks.
+fidelity:
+  divergences: >-
+    There is no countability or ambient NIP hypothesis. Symbols and
+    model domains live in a fixed Lean universe. The base is named by
+    the language. The counts allow repetitions and are uniform over
+    models. The equivalence results in VCdensity/Equivalences.lean,
+    VCdensity/Mutual.lean and VCdensity/Conventions.lean justify
+    the alternative presentations. The theorem gives a numerical
+    infimum. A general bound at the endpoint and the separate example
+    about the endpoint are outside the formalized result.
+    Challenge.lean has two intentional placeholders and is independent
+    of the proved Solution module.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Codex checked the mathematical definitions and the proof locally.
+    See VERIFICATION.md for the scope of the automated checks.
+    Independent human review and registry acceptance are unclaimed.

@@ -1,0 +1,23 @@
+Bounding VC density by dp-rank
+
+The project is distributed under the Apache License, Version 2.0.
+
+VCdensity/Model/Diagrams.lean adapts the comparison of types and the
+Tarski–Vaught argument from Kueker/Types.lean and Kueker/Relative.lean
+in A proof of Kueker's conjecture, by Artem Chernikov, Yatir Halevi and
+Itay Kaplan (Apache-2.0). The notation, imports and namespace have been
+changed. The file adds a treatment of partial elementary relations and
+ultrafilter diagrams for the present proof.
+
+VCdensity/Ramsey.lean adapts NIPOrders/Ramsey.lean from Independent cuts
+and linear orders (Apache-2.0). It changes the namespace and omits the
+simultaneous variant.
+
+SHA-256 identifiers of the source files used for these adaptations
+
+Kueker/Types.lean
+3d5ba3b6a45a89f72d15a07793469b627efe67a8cc58a11d16e85ba0afd650e2
+Kueker/Relative.lean
+4618c62c339617faa122629b816ddaf84c5c140dd7ef1d25074a56cd2f4de145
+NIPOrders/Ramsey.lean
+0c67109f0051c9b09f8ab83c79ed19ec4aa75d41ef808f89e86cbab256fabb84
